@@ -1,0 +1,74 @@
+schema_version: 1
+frozen_at: "2026-09-15T00:00:00+05:30"
+status: frozen_before_exploratory_extension
+
+design_confounds:
+  - id: task_effector
+    description: "Reach and grasp differ simultaneously in task, effector, joint dimensionality, and movement geometry."
+    controllable_post_hoc: false
+    handling: "Limit inference to robustness of the released comparison; do not claim an effector-specific mechanism."
+  - id: animal_identity
+    description: "Reach and grasp were recorded in different monkeys."
+    controllable_post_hoc: false
+    handling: "Show every animal separately; do not use neuron/time-bin counts as biological replication."
+  - id: recording_mode
+    description: "Central grasp jPCA/tangling populations pool sequential sessions; reach populations are simultaneous single sessions."
+    controllable_post_hoc: partially
+    handling: "Label pseudo-population and simultaneous analyses; use simultaneous sets only for single-trial decoding."
+  - id: condition_geometry
+    description: "Eight reach directions are compared with 35 grasp objects clustered into eight unequal groups."
+    controllable_post_hoc: partially
+    handling: "Paper-matched eight-cluster analysis plus seven equal clusters, unclustered 35 objects, and matched condition resampling."
+  - id: timing_and_alignment
+    description: "Tasks differ in cueing, movement duration, and the headline alignment event."
+    controllable_post_hoc: partially
+    handling: "Paper-matched alignment first; harmonized movement-onset windows and shifted-window profiles as robustness analyses."
+  - id: kinematic_dimensionality
+    description: "Reach has two joint-angle coordinates while grasp has many joint degrees of freedom."
+    controllable_post_hoc: partially
+    handling: "Compare dimension-matched PCA subspaces and report unmatched full-kinematic results separately."
+
+analysis_confounds:
+  - id: smoothing_derivative
+    description: "Gaussian smoothing and numerical differentiation directly affect fitted dynamics and tangling."
+    handling: "Paper value first; bounded sigma grid [10, 25, 40] ms and validated within-condition derivatives."
+  - id: normalization
+    description: "Per-neuron range normalization can overweight weak neurons; exact softening constant is not explicit in the Suresh text."
+    handling: "Use the Churchland jPCA reference-code default range-plus-10 for linear dynamics and the Russo tangling reference-code range-plus-5 for tangling; test [0, 5, 10]."
+  - id: released_unit_count
+    description: "The reach files expose 142 and 165 motor-channel sorted units, but the paper reports N=76 and N=107 without releasing subset identities or an exclusion rule."
+    handling: "Primary reconstruction count-matches using the highest session mean-rate units, fixed before judging reach-vs-grasp outcomes; report all-unit sensitivity and never hide either result."
+  - id: cross_condition_mean
+    description: "Removing the condition-invariant response can alter apparent rotations and symmetry."
+    handling: "Required for paper-matched jPCA; report with/without subtraction as a robustness pair."
+  - id: pca_leakage
+    description: "Fitting PCA before condition folds can leak held-out condition geometry."
+    handling: "Reproduce the apparent paper convention, then repeat with PCA and normalization fitted inside each training fold."
+  - id: fold_randomness
+    description: "The exact condition-fold assignment is not specified and can change t statistics."
+    handling: "Use a fixed published project seed, enumerate balanced splits when small, and report split-distribution sensitivity."
+  - id: derivative_boundary
+    description: "Differencing across concatenated condition boundaries creates artificial derivatives."
+    handling: "Differentiate within condition only; unit test boundary invariance."
+  - id: tangling_regularizer
+    description: "Tangling magnitude depends on epsilon and temporal subsampling."
+    handling: "Match Russo reference code: epsilon=0.1*sum(PC variances), 20 ms comparison step; vary both transparently."
+  - id: tangling_pseudoreplication
+    description: "Published t tests treat condition-time points as observations."
+    handling: "Reproduce descriptively, but base scientific uncertainty on animal/session resampling."
+  - id: preprocessing_choice_search
+    description: "Choosing alignment/window after seeing the strongest effect biases the result."
+    handling: "Keep this registry and replication targets frozen; label all additions exploratory."
+  - id: resampling_unit
+    description: "Holding out conditions and holding out trials test different forms of generalization and produce materially different reach-grasp statistics."
+    handling: "Keep condition-held-out CV primary because the eLife figure specifies folds across conditions; report stratified trial-held-out CV as sensitivity only."
+  - id: derivative_reliability
+    description: "Finite differences at 10 ms amplify trial-sampling noise, whose reliability differs across datasets."
+    handling: "Report balanced split-half derivative reliability under explicit additive independent-noise assumptions; do not treat it as causal proof or a universal bound on the published statistic."
+
+bounded_robustness_design:
+  strategy: "one-factor-at-a-time around the paper pipeline plus four prespecified harmonized combinations"
+  maximum_primary_configurations: 40
+  maximum_bootstrap_replicates_initial: 500
+  maximum_surrogate_replicates_initial: 500
+  stopping_rule: "Increase to at most 2000 only if Monte Carlo interval precision would change a stated conclusion."

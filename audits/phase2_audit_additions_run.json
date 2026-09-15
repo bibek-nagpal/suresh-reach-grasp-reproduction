@@ -1,0 +1,27 @@
+{
+  "command": "python scripts/run_phase2_audit_analyses.py",
+  "started_unix": 1789496744.2375278,
+  "finished_unix": 1789496779.9604979,
+  "elapsed_seconds": 35.7229700088501,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu_count_logical": 8,
+  "peak_working_set_bytes": 308899840,
+  "script_sha256": "edb4474d6c06a1c6d084c7e697f85970ed65589962cd06b7cd3aeca507b842ee",
+  "outputs": {
+    "results\\tables\\trial_rate_reconstruction_check.csv": "b20f77c6a47e8578cc690f0ec2baa1c01c7de74d6c53471dcb958ba16b7216db",
+    "results\\tables\\derivative_noise_ceiling_splits.csv": "7111be7ca019aeabfb37f8ca02492839a26299d0bde876d9738b94bc99ae4c9f",
+    "results\\tables\\derivative_noise_ceiling_summary.csv": "7b4ee14acc51152c0ebd89ff41589039727d76804288621fc2e13c7d9c0433c1",
+    "results\\tables\\condition_cv_seed_folds.csv": "5efa1cf7d7c0832f2575f5ff91762ea5f1097b0feca552450dc0524df82c4d43",
+    "results\\tables\\trial_cv_seed_folds.csv": "98933dabf66a70c256f3d628b7a1d500e3d014d8bdf7ffa9afea22c2a8abc85b",
+    "results\\tables\\cv_scheme_sensitivity.csv": "97ddb9ab9174a2b5aa02baeca63b3d41c0efca46fa26c3b3bfd8627248dbff66",
+    "results\\tables\\animal_level_fve.csv": "d5fe31b47226807a296e7e96e8ffb1c49f42e2ea35556aec8ec6942624a6399d",
+    "results\\tables\\animal_level_tests.csv": "73671a6b9a68d5fddf4577e336f5d7ddc29c40b3dabdd1f07ae1708b8948a7e1",
+    "results\\tables\\tangling_additive_controls.csv": "6d22f65bedc263ebdc6afabb9cad2c9f7f1401cc1e540c737c20311f45cdf53e",
+    "results\\figures\\phase2_derivative_reliability.png": "d1b56ef844319a99e950530edc159481f8fdba4d427d86f9fcce7cf92609930f",
+    "results\\figures\\phase2_cv_unit_sensitivity.png": "a7827fd3f94bcef2066e9ef81d79eebec67f6c004f0b6dd36c704ca5159762b8",
+    "results\\figures\\phase2_animal_level_fve.png": "5b4bd8c91ad711a9fb97239f8955b9eb59ecae0e9379254506cba72077014623",
+    "results\\tables\\phase2_audit_additions_summary.json": "cd204bcce4552978114c357152801d5de5087bb67c8b60b01b5a8a25d9c84a2d"
+  },
+  "paid_compute_inr": 0
+}

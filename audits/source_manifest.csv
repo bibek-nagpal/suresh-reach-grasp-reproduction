@@ -1,0 +1,6 @@
+file,bytes,sha256,provenance
+elife-58848-supp1-v2.docx,14453,9bf7bc3c3058b6857959eb14752d25fd8e0376906c882e9443f697de5e4a187f,Official eLife supplementary file
+jPCA_ForDistribution.zip,11482568,ca1d9f270603546e0c6e32b44dd9c8f44b53c7cf71c132c9ac2c63804bfb26d3,Churchland Lab released jPCA archive
+suresh2020_dataset_readme.md,9989,a893d57702a6bd21178ec2d7a04823648962b0160ff3d00c9bb873feb340b0e0,Zenodo record 4147456 README
+tangleAnalysis.m,11723,8e134c4d650e10381739e5d5ea51f2f083a4e523e24d8a22333bd206268af2d4,Russo trajectory-tangling reference implementation
+elife-58848-v2.pdf,1155354,3637d70e2cec28ef5f633e1d19572a3d2832f421712c72da63a0595ac94e49a4,Official eLife version-of-record PDF inspected from temporary storage and excluded from release

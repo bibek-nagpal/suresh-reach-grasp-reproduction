@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suresh-reach-grasp-reproduction"
+version = "0.1.0"
+description = "Independent CPU-first reproduction of Suresh et al. (2020)"
+requires-python = ">=3.12"
+dependencies = [
+  "h5py==3.16.0",
+  "matplotlib==3.11.2",
+  "numpy==2.5.3",
+  "pandas==3.0.5",
+  "psutil==7.2.2",
+  "PyYAML==6.0.3",
+  "scikit-learn==1.9.1",
+  "scipy==1.18.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[project.scripts]
+npd-inspect = "neural_population_dynamics.schema:main"
+
+[project.urls]
+Repository = "https://github.com/bibek-nagpal/suresh-reach-grasp-reproduction"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

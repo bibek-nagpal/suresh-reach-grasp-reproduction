@@ -1,0 +1,112 @@
+[
+  {
+    "conditions": "35 individual objects",
+    "grasp_unit_selection": "all released M1",
+    "grasp_splits": 5,
+    "model": "skew",
+    "seed_count": 100,
+    "t_median": -3.7118588865767226,
+    "t_q025": -4.866908286580653,
+    "t_q975": -2.3717072674550947,
+    "fraction_abs_t_at_least_5": 0.01
+  },
+  {
+    "conditions": "35 individual objects",
+    "grasp_unit_selection": "all released M1",
+    "grasp_splits": 5,
+    "model": "unconstrained",
+    "seed_count": 100,
+    "t_median": -0.38501767862107317,
+    "t_q025": -3.2324363201159514,
+    "t_q975": 1.9601174953007345,
+    "fraction_abs_t_at_least_5": 0.0
+  },
+  {
+    "conditions": "35 individual objects",
+    "grasp_unit_selection": "Methods-count matched",
+    "grasp_splits": 5,
+    "model": "skew",
+    "seed_count": 100,
+    "t_median": -3.7375284333290306,
+    "t_q025": -4.8965456775285645,
+    "t_q975": -2.385965258928728,
+    "fraction_abs_t_at_least_5": 0.01
+  },
+  {
+    "conditions": "35 individual objects",
+    "grasp_unit_selection": "Methods-count matched",
+    "grasp_splits": 5,
+    "model": "unconstrained",
+    "seed_count": 100,
+    "t_median": -0.39080321137475316,
+    "t_q025": -3.23634346182854,
+    "t_q975": 1.961241454795909,
+    "fraction_abs_t_at_least_5": 0.0
+  },
+  {
+    "conditions": "8 Ward clusters",
+    "grasp_unit_selection": "all released M1",
+    "grasp_splits": 5,
+    "model": "skew",
+    "seed_count": 100,
+    "t_median": -1.7542727794021609,
+    "t_q025": -3.227202055415982,
+    "t_q975": -0.9979742430722257,
+    "fraction_abs_t_at_least_5": 0.0
+  },
+  {
+    "conditions": "8 Ward clusters",
+    "grasp_unit_selection": "all released M1",
+    "grasp_splits": 5,
+    "model": "unconstrained",
+    "seed_count": 100,
+    "t_median": -1.2105981180266325,
+    "t_q025": -2.8388946043833974,
+    "t_q975": 0.1257634475508434,
+    "fraction_abs_t_at_least_5": 0.0
+  },
+  {
+    "conditions": "8 Ward clusters",
+    "grasp_unit_selection": "Methods-count matched",
+    "grasp_splits": 5,
+    "model": "skew",
+    "seed_count": 100,
+    "t_median": -1.8622229075669625,
+    "t_q025": -3.041661320542488,
+    "t_q975": -1.0558377689820209,
+    "fraction_abs_t_at_least_5": 0.0
+  },
+  {
+    "conditions": "8 Ward clusters",
+    "grasp_unit_selection": "Methods-count matched",
+    "grasp_splits": 5,
+    "model": "unconstrained",
+    "seed_count": 100,
+    "t_median": -1.2215019528384958,
+    "t_q025": -2.7256468945228582,
+    "t_q975": 0.10537888732792475,
+    "fraction_abs_t_at_least_5": 0.0
+  },
+  {
+    "conditions": "8 Ward clusters",
+    "grasp_unit_selection": "all released M1",
+    "grasp_splits": 8,
+    "model": "skew",
+    "seed_count": 100,
+    "t_median": -1.8592976937998822,
+    "t_q025": -2.367023449897491,
+    "t_q975": -1.1008113029324524,
+    "fraction_abs_t_at_least_5": 0.0
+  },
+  {
+    "conditions": "8 Ward clusters",
+    "grasp_unit_selection": "all released M1",
+    "grasp_splits": 8,
+    "model": "unconstrained",
+    "seed_count": 100,
+    "t_median": -0.8372119596715362,
+    "t_q025": -1.6962217130429205,
+    "t_q975": 0.4903891950145405,
+    "fraction_abs_t_at_least_5": 0.0
+  }
+]

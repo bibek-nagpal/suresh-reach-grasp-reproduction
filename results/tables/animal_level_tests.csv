@@ -1,0 +1,3 @@
+model,grasp_mean,reach_mean,mean_difference_grasp_minus_reach,t_grasp_minus_reach,df,p_two_sided,interpretation
+skew_fve,0.013837076163684936,0.1300985670289983,-0.11626149086531337,-1.5931596176760816,2,0.2521413791524392,descriptive only; n=2 animals per task and task is confounded with animal
+unconstrained_fve,0.018040151523176153,0.07812295785892107,-0.060082806335744914,-0.9495187571733952,2,0.4425757803673381,descriptive only; n=2 animals per task and task is confounded with animal

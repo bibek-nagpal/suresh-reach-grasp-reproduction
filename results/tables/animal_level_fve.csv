@@ -1,0 +1,9 @@
+dataset,task,model,folds,mean_fve
+Dataset1,grasp,skew_fve,5,0.023515250052371983
+Dataset2,grasp,skew_fve,5,0.004158902274997889
+Dataset5,reach,skew_fve,4,0.20242936786526583
+Dataset6,reach,skew_fve,4,0.057767766192730774
+Dataset1,grasp,unconstrained_fve,5,0.018790535494476335
+Dataset2,grasp,unconstrained_fve,5,0.017289767551875966
+Dataset5,reach,unconstrained_fve,4,0.1413956220919028
+Dataset6,reach,unconstrained_fve,4,0.014850293625939343

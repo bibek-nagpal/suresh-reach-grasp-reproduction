@@ -1,0 +1,123 @@
+schema_version: 1
+frozen_at: "2026-09-15T00:00:00+05:30"
+status: frozen_before_outcome_analysis
+paper:
+  citation: "Suresh et al., eLife 9:e58848 (2020)"
+  doi: "10.7554/eLife.58848"
+  dataset_doi: "10.5061/dryad.xsj3tx9cm"
+
+evaluation_principles:
+  - "Judge numerical agreement, not visual resemblance."
+  - "Keep paper-matched replication separate from harmonized robustness analyses."
+  - "Treat animal/session as the biological unit; folds and time bins are technical units."
+  - "Report every attempted specification, including failed and discrepant results."
+  - "Do not use LFADS training as a success criterion."
+
+primary_linear_dynamics:
+  preprocessing:
+    sample_rate_hz: 100
+    gaussian_sigma_ms: 25
+    state_dimensions: 10
+    cross_condition_mean_subtraction: true
+    grasp_alignment: maximum_aperture
+    reach_alignment: movement_onset
+    nominal_window_ms: 700
+    window_ms: [-350, 350]
+    window_stop_is_exclusive: true
+    derivative: "forward difference within condition; no boundary crossing"
+    primary_fve_denominator: "sum squared deviations of held-out derivative from its per-dimension mean (published equation)"
+    compatibility_fve_denominator: "uncentered sum of squares (Churchland reference jPCA code)"
+    jpca_soft_normalization: "per-neuron range plus 10 spikes/s (Churchland reference-code default)"
+    grasp_quantification_conditions: "35 individual objects; five folds with seven held out per fold"
+    grasp_visualization_conditions: "8 Ward clusters; leave-one-cluster-out control only"
+    reach_folds_per_animal: 4
+    grasp_folds_per_animal: 5
+    reach_unit_selection_primary: "highest session mean-rate units, count matched to Methods (N=76 and N=107)"
+    reach_unit_selection_sensitivity: "all released units on MIchans (Dataset 5: 142; Dataset 6: 165)"
+    reach_unit_selection_caveat: "release does not identify the exact reported subset; both results must be shown"
+    grasp_reported_unit_counts: "Dataset 1: 58 M1; Dataset 2: 53 M1"
+    grasp_release_unit_counts: "Dataset 1: 63 M1; Dataset 2: 61 M1"
+    grasp_unit_selection_sensitivity: "all released units and highest-rate count match to Methods; exact published identities unavailable"
+  published_targets:
+    group_order_for_t_test: grasp_minus_reach
+    skew_symmetric:
+      t: -19.44
+      df: 16
+      p: 4.67e-13
+    unconstrained:
+      t: -21.37
+      df: 16
+      p: 1.57e-14
+  full_quantitative_acceptance:
+    animal_level_ordering: "mean FVE(reach) > mean FVE(grasp) for each animal in both model classes"
+    t_statistic_relative_tolerance: 0.25
+    maximum_p_value: 1.0e-8
+    required_df_if_split_is_exactly_reconstructed: 16
+  directional_but_discrepant:
+    animal_level_ordering: "mean FVE(reach) > mean FVE(grasp) for each animal in both model classes"
+    minimum_absolute_pooled_t: 5.0
+    maximum_p_value: 1.0e-4
+  not_reproduced_if_any:
+    - "Either model class reverses the pooled reach-grasp ordering."
+    - "Either reach animal fails to exceed its paired task-level grasp comparison under the paper-matched pipeline."
+    - "Absolute pooled t is below 5 for either model class after the split implementation is validated."
+
+secondary_tangling:
+  preprocessing:
+    sample_rate_hz: 100
+    gaussian_sigma_ms: 25
+    reach_dimensions: 6
+    grasp_dimensions: 20
+    analysis_window_ms: [-200, 100]
+    regularizer_alpha_times_total_pc_variance: 0.1
+    derivative: "first difference within condition, first row padded, divided by sample interval"
+    neural_normalization: "per-neuron range plus 5"
+    kinematic_normalization_primary: "per-feature range scaling (offset 0), following reference-code requirement that ranges be <=1"
+    kinematic_normalization_sensitivities: ["raw physical units", "range plus 5"]
+    summary: "90th percentile Q and pointwise log-ratios"
+  published_targets:
+    reach_vs_grasp_motor_to_kinematic_log_ratio:
+      t: -43.0
+      df: 2978
+      p: 1.03e-130
+    reach_motor_to_kinematic_vs_grasp_motor_to_sensory_log_ratio:
+      t: -39.0
+      df: 2978
+      p: 1.87e-121
+  full_quantitative_acceptance:
+    required_orderings:
+      - "reach Q(kinematics) > Q(M1) in both reach animals"
+      - "grasp Q(M1) >= Q(kinematics) in both grasp animals"
+      - "grasp M1 and SCx Q distributions have the same qualitative scale"
+    t_statistic_relative_tolerance: 0.25
+  caveat: "Paper t tests use condition-time points and are descriptive technical-unit comparisons, not animal-level inference."
+
+secondary_gaussian_decoding:
+  preprocessing:
+    gaussian_sigma_ms: 20
+    folds: 10
+    neural_population_size: 37
+    selected_latency_ms: 150
+  published_aggregate_r2:
+    reach_gaussian: 0.57
+    grasp_gaussian: 0.37
+  full_quantitative_acceptance:
+    absolute_r2_tolerance: 0.15
+    required_ordering: "mean reach Gaussian R2 > mean grasp Gaussian R2"
+  priority: secondary
+
+artifact_based_lfads_check:
+  status: conditional_on_released_artifact_schema
+  training_reproduction: excluded
+  published_aggregate_r2:
+    reach_lfads: 0.93
+    grasp_lfads: 0.46
+  full_quantitative_acceptance:
+    absolute_r2_tolerance: 0.15
+    required_ordering: "LFADS-minus-Gaussian R2 improvement is larger for reach than grasp"
+  reporting_label: "artifact-based downstream verification"
+
+decision_rule:
+  central_result_credibly_reproduced: "Primary linear-dynamics target is at least directional_but_discrepant and implementation tests pass."
+  strong_replication: "Primary linear-dynamics target is full_quantitative_acceptance and tangling orderings reproduce."
+  escalation: "After serious diagnosis, primary linear-dynamics target is not_reproduced or a method ambiguity changes its classification."

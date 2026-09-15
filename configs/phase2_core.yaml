@@ -1,0 +1,40 @@
+schema_version: 1
+project: suresh2020_reach_grasp
+random_seed: 58848
+compute:
+  device: cpu
+  max_threads: 4
+  normal_memory_limit_gb: 4
+  hard_memory_limit_gb: 6
+  disk_budget_gb: 25
+  paid_required_inr: 0
+  paid_optional_cap_inr: 2000
+  session_wise_loading: true
+data:
+  authoritative_doi: "10.5061/dryad.xsj3tx9cm"
+  version: 2
+  download_record: "https://zenodo.org/records/4147456"
+  expected_file_count: 21
+  expected_total_bytes: 2966572803
+preprocessing:
+  dtype: float32
+  sample_rate_hz: 100
+  neural_gaussian_sigma_ms: 25
+  decoding_gaussian_sigma_ms: 20
+  jpca_soft_normalization_offset_spikes_per_s: 10
+  tangling_soft_normalization_offset_spikes_per_s: 5
+  pca_dimensions: 10
+analysis_order:
+  - schema_and_invariants
+  - synthetic_validation
+  - paper_matched_linear_dynamics
+  - paper_matched_tangling
+  - gaussian_decoding
+  - conditional_lfads_artifact_check
+  - discrepancy_diagnosis
+  - checkpoint_report
+forbidden_before_checkpoint:
+  - lfads_training
+  - paid_compute
+  - speculative_extension
+  - mechanistic_claims

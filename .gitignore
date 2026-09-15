@@ -1,0 +1,54 @@
+# Research data and large derived artifacts
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
+results/cache/
+
+# Model artifacts and caches
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.joblib
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+environment/.uv-cache/
+
+# Locally fetched third-party source bundles and document binaries
+literature/primary_sources/*.docx
+literature/primary_sources/*.zip
+literature/primary_sources/*.pdf
+literature/primary_sources/jPCA_ForDistribution/
+literature/primary_sources/tangleAnalysis.m
+
+# Interrupted downloads and transient logs
+*.part
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+secrets/

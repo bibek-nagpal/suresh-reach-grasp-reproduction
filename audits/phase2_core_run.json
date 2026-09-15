@@ -1,0 +1,19 @@
+{
+  "started_unix": 1789496731.2692275,
+  "finished_unix": 1789496733.3660479,
+  "command": "python scripts/run_phase2_core.py",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu_count_logical": 8,
+  "peak_working_set_bytes": 219852800,
+  "raw_data_bytes": 2966572803,
+  "processed_cache_bytes": 17123693,
+  "script_sha256": "4ea12f776dcde472109606be866deb984ce0c6265ec545ba52f2335fc34cbbca",
+  "outputs": {
+    "results\\tables\\linear_dynamics_folds.csv": "e70fc757c057d64e57a2c6d629793e203893cb20b2610fad31a956dc44511274",
+    "results\\tables\\tangling_summary.csv": "1bacfaa3af2ebe6aa9dc6338e1174d66386a2890cc9dad8d3ee591ad0cdcf3fe",
+    "results\\tables\\tangling_normalization_sensitivity.csv": "143ecaac01dd91b1f4adf64b9e11e608a18481ba31080a15db13ce5e3510cd27",
+    "results\\tables\\phase2_core_summary.json": "86a59a9c7e56133eedabde5cf5152f9177d3a6cf606afcfb90d0396af1893c07"
+  },
+  "paid_compute_inr": 0
+}

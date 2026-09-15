@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-15",
+  "command": "python scripts/diagnose_linear_dynamics.py",
+  "random_seed_primary": 58848,
+  "fold_seed_range": [0, 99],
+  "script_sha256": "354168e88c7eddbe3306dcdee75a1360dbf2862807d4e280efccc0f429017830",
+  "outputs": {
+    "results/tables/linear_dynamics_diagnostics.csv": "29be5b180a8d0cfd75cf2e1d6e0fbce87f44f0bf6110de0727cadb254b714ab8",
+    "results/tables/linear_dynamics_seed_sensitivity.json": "edaebe5e9d2e9baee0e13a0addb10ead580c4ef7609397ce6698df93a61ea6ad"
+  },
+  "paid_compute_inr": 0
+}

@@ -1,0 +1,4 @@
+date,category,service,description,amount_inr,cumulative_inr,approved_by
+2026-09-15,baseline,none,"Phase II opened; required paid compute/API budget remains zero",0,0,PI
+2026-09-15,phase2_checkpoint,local_cpu,"Verified 2.97 GB release; ran core replication, tangling, tests, and discrepancy diagnostics locally",0,0,PI
+2026-09-16,phase2_closeout,local_cpu,"Adjudicated independent AI audit; ran reliability, resampling-unit, animal-level, and release-validation analyses",0,0,PI

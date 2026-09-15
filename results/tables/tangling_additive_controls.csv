@@ -1,0 +1,4 @@
+dataset,task,control,m1_q90,kinematic_q90,mean_log_m1_over_kinematic
+Dataset1,grasp,kinematics z-score before PCA,1296.209938840005,800.4900329917905,0.45573674951310456
+Dataset2,grasp,kinematics z-score before PCA,1514.4017487541576,608.3498530085546,0.811502542339524
+Dataset5,reach,endpoint x/y instead of reported joint angles,545.2928614095304,24528.656776164422,-3.312818123621748
